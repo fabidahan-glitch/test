@@ -1,7 +1,7 @@
 :root {
   --podigee-color: #db4615;
-  --main-player-color: #dc4415;
-  --main-player-light-color: #f7d5cf;
+  --main-player-color: #1f545c;
+  --main-player-light-color: #1f545c30;
   --player-contrast-text: #ffffff;
   --black: #000000;
   --white: #ffffff;
@@ -9,7 +9,7 @@
 }
 
 .podcast-player {
-  color: var(--black);
+  color: #1f545c;
   font-family: 'Avenir', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif !important;
   min-width: 100%;
@@ -32,8 +32,7 @@
     Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif !important;
 }
 .podcast-player .podcast-player-inside {
-  background-color: var(--white);
-  border: 1px solid #000;
+  background-color: #DFF1EF;
   border-radius: 15px;
 }
 .podcast-player a {
@@ -254,6 +253,7 @@
   padding: 5px;
   margin-right: 20px;
   flex: 1;
+  color: white;
 }
 @media only screen and (max-width: 575px) {
   .podcast-player .share-menu .flex-item.copy-embed > button,
@@ -449,13 +449,13 @@
 .podcast-player .share-menu .flex-item a:hover span,
 .podcast-player .subscribe-menu .flex-item button:hover span,
 .podcast-player .subscribe-menu .flex-item a:hover span {
-  color: var(--main-player-light-color);
+  color: #DFF1EF;
 }
 .podcast-player .share-menu .flex-item button:hover svg,
 .podcast-player .share-menu .flex-item a:hover svg,
 .podcast-player .subscribe-menu .flex-item button:hover svg,
 .podcast-player .subscribe-menu .flex-item a:hover svg {
-  fill: var(--main-player-light-color);
+  fill: #DFF1EF;
 }
 .podcast-player .share-menu .flex-item .start-at,
 .podcast-player .subscribe-menu .flex-item .start-at {
@@ -578,7 +578,7 @@
   }
 }
 .podcast-player .more-menu button:hover {
-  color: var(--main-player-light-color);
+  text-decoration: underline;
 }
 .podcast-player .more-menu button:last-child {
   margin-bottom: 0;
@@ -609,11 +609,180 @@
 .podcast-player .cover-image-player-wrap {
   display: flex;
   flex-wrap: wrap;
-  padding: 20px 20px 0;
+  padding: 40px 40px 0;
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper {
+  width: 100%;
+  margin-top: 40px;
+}
+
+/* Styles for splash-button in player-button-wrapper */
+.podcast-player .cover-image-player-wrap .player-button-wrapper .splash-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  padding: 25px;
+  background-color: var(--main-player-color);
+  font-size: 24px;
+  line-height: 33px;
+  width: 100%;
+}
+
+/* Styles for main-player in player-button-wrapper */
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player {
+  display: none;
+  position: relative;
+  border-radius: 10px;
+  background-color: var(--main-player-light-color);
+}
+
+/* Styles for splash-button elements in player-button-wrapper */
+.podcast-player .cover-image-player-wrap .player-button-wrapper .splash-button .splash-item {
+  margin-left: 10px;
+  margin-right: 10px;
+  font-weight: 600;
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper .splash-button .splash-item.splash-text {
+  color: var(--player-contrast-text);
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper .splash-button .splash-item.splash-time {
+  color: var(--player-contrast-text);
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper .splash-button svg {
+  height: 22px;
+  width: 22px;
+  fill: var(--player-contrast-text);
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper .splash-button svg path {
+  fill: var(--player-contrast-text);
+}
+
+/* Styles for main-player controls in player-button-wrapper */
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls button {
+  display: flex;
+  padding: 5px;
+  margin: 0 10px;
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls button::before {
+  content: none;
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls button svg {
+  fill: #1f545c;
+  transition: fill 0.3s ease-in-out;
+  vertical-align: bottom;
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls button svg path {
+  fill: #1f545c;
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls button:hover svg {
+  fill: var(--main-player-color);
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls button:hover svg path {
+  fill: var(--main-player-color);
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls .play-button svg {
+  height: 40px;
+  width: 40px;
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls .forward-button,
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls .backward-button {
+  margin: 0 10px;
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls .forward-button svg,
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls .backward-button svg {
+  height: 24px;
+  width: 24px;
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls .previous-button svg,
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls .next-button svg {
+  height: 20px;
+  width: 20px;
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls .previous-button.disabled svg,
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls .next-button.disabled svg {
+  fill: grey;
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls .previous-button.disabled svg path,
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls .next-button.disabled svg path {
+  fill: grey;
+}
+
+/* Styles for controls-bottom in player-button-wrapper */
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls-bottom {
+  padding: 5px 10px 10px;
+}
+
+.podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls-bottom .speed-select {
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  background-color: transparent;
+  color: #1f545c;
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 600;
+  outline: 0;
 }
 @media only screen and (max-width: 767px) {
   .podcast-player .cover-image-player-wrap {
-    padding: 10px 10px 0;
+    padding: 20px 20px 0;
+  }
+  .podcast-player .cover-image-player-wrap .player-button-wrapper {
+    margin-top: 20px;
+  }
+  .podcast-player .cover-image-player-wrap .player-button-wrapper .splash-button {
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls {
+    padding: 17px 15px 13px;
+  }
+  .podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls .play-button svg {
+    height: 32px;
+    width: 32px;
+  }
+  .podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls .forward-button svg,
+  .podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls .backward-button svg {
+    height: 18px;
+    width: 18px;
+  }
+  .podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls .previous-button svg,
+  .podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls .next-button svg {
+    height: 12px;
+    width: 20px;
+  }
+  .podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls-bottom {
+    padding: 3px 8px 5px;
+  }
+  .podcast-player .cover-image-player-wrap .player-button-wrapper .main-player .controls-bottom .speed-select {
+    font-size: 14px;
+    line-height: 19px;
   }
 }
 @media only screen and (max-width: 575px) {
@@ -621,6 +790,30 @@
     padding-top: 20px;
     flex-direction: column;
     align-items: center;
+  }
+  .podcast-player .cover-image-player-wrap .player-button-wrapper {
+    margin-top: 10px;
+  }
+  .podcast-player .cover-image-player-wrap .player-button-wrapper .splash-button {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .podcast-player .cover-image-player-wrap .player-button-wrapper .splash-button .splash-item {
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+  .podcast-player .cover-image-player-wrap .player-button-wrapper .splash-button svg {
+    height: 18px;
+  }
+}
+
+@media only screen and (max-width: 320px) {
+  .podcast-player .cover-image-player-wrap .player-button-wrapper .splash-button {
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .podcast-player .cover-image-player-wrap .player-button-wrapper .splash-button svg {
+    height: 16px;
   }
 }
 .podcast-player .cover-image-player-wrap .cover-image-wrap {
@@ -650,14 +843,14 @@
 .podcast-player .cover-image-player-wrap .player-info-wrap {
   flex: 1;
   width: 100%;
-  padding-left: 20px;
+  padding-left: 40px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 @media only screen and (max-width: 767px) {
   .podcast-player .cover-image-player-wrap .player-info-wrap {
-    padding-left: 10px;
+    padding-left: 20px;
   }
 }
 @media only screen and (max-width: 575px) {
@@ -668,7 +861,46 @@
 .podcast-player .cover-image-player-wrap .player-info-wrap .episode-basic-info {
   padding: 10px 0 0;
   position: relative;
-  color: var(--black);
+  color: #1f545c;
+}
+
+/* Podcast header styles */
+.podcast-player .cover-image-player-wrap .player-info-wrap .episode-basic-info .podcast-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+}
+
+.podcast-player .cover-image-player-wrap .player-info-wrap .episode-basic-info .podcast-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--main-player-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.podcast-player .cover-image-player-wrap .player-info-wrap .episode-basic-info .podcast-title svg {
+  width: 18px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.podcast-player .cover-image-player-wrap .player-info-wrap .episode-basic-info .podcast-title svg .cls-1 {
+  fill: none;
+  stroke: #1f545c;
+  stroke-linejoin: bevel;
+  stroke-width: 1.5px;
+}
+
+.podcast-player .cover-image-player-wrap .player-info-wrap .episode-basic-info .podcast-date {
+  font-size: 12px;
+  color: #1f545c;
+  font-weight: 500;
 }
 @media only screen and (max-width: 575px) {
   .podcast-player
@@ -678,6 +910,20 @@
     padding-top: 20px;
     margin-bottom: 20px;
   }
+  .podcast-player .cover-image-player-wrap .player-info-wrap .episode-basic-info .podcast-header {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+  .podcast-player .cover-image-player-wrap .player-info-wrap .episode-basic-info .podcast-title {
+    font-size: 12px;
+  }
+  .podcast-player .cover-image-player-wrap .player-info-wrap .episode-basic-info .podcast-title svg {
+    width: 16px;
+    height: 20px;
+  }
+  .podcast-player .cover-image-player-wrap .player-info-wrap .episode-basic-info .podcast-date {
+    font-size: 11px;
+  }
 }
 .podcast-player
   .cover-image-player-wrap
@@ -685,7 +931,7 @@
   .episode-basic-info
   a {
   display: block;
-  color: var(--black);
+  color: #1f545c;
   transition: color 0.3s ease-in-out;
 }
 .podcast-player
@@ -1384,6 +1630,14 @@
   padding: 0;
   font-size: 16px;
   line-height: 22px;
+  color: #1f545c;
+}
+.podcast-player .items-list .list-item .script-button, .podcast-player .items-list .list-item .iframe-button {
+  position: relative;
+  padding: 0;
+  font-size: 16px;
+  line-height: 22px;
+  color: #ffffff;
 }
 @media only screen and (max-width: 767px) {
   .podcast-player .items-list .list-item .list-button {
@@ -1407,6 +1661,7 @@
   font-size: 16px;
   line-height: 22px;
   margin-left: 20px;
+  color: #1f545c;
 }
 @media only screen and (max-width: 767px) {
   .podcast-player .list-button {
@@ -1437,9 +1692,10 @@
 }
 .podcast-player .footer {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   position: relative;
   padding: 15px 20px 15px;
+  width: 100%;
 }
 @media only screen and (max-width: 767px) {
   .podcast-player .footer {
@@ -1487,7 +1743,7 @@
 }
 .podcast-player .footer .footer-right .share-menu-button,
 .podcast-player .footer .footer-right .subscribe-menu-button {
-  color: black;
+  color: #1f545c;
   font-weight: 500;
   transition: color 0.3s ease-in-out;
 }
@@ -1509,7 +1765,7 @@
   width: 6px;
   height: 6px;
   border-radius: 6px;
-  background-color: var(--black);
+  background-color: #1f545c;
   transition: background-color 0.3s ease-in-out;
 }
 .podcast-player .footer .footer-right .more-menu-button:hover span {
@@ -1523,7 +1779,7 @@
 .podcast-player .footer .footer-right .close-menu-button svg {
   width: 14px;
   height: 14px;
-  fill: var(--black);
+  fill: #1f545c;
 }
 .podcast-player .footer .list-item {
   z-index: 5;
@@ -1534,7 +1790,7 @@
   z-index: 20;
 }
 .podcast-player .footer .list-item .list-button {
-  color: var(--black);
+  color: #1f545c;
   transition: color 0.3s ease-in-out;
   font-weight: 500;
 }
@@ -1561,6 +1817,7 @@
 .podcast-player .panels-tabs {
   padding-top: 33px;
   display: none;
+  width: 100%;
 }
 @media only screen and (max-width: 575px) {
   .podcast-player .panels-tabs {
@@ -1616,7 +1873,7 @@
   right: 0;
   bottom: 1px;
   height: 1px;
-  background-color: var(--black);
+  background-color: white;
 }
 .podcast-player .panels-tabs-menu ul li {
   margin-right: 40px;
@@ -1635,6 +1892,7 @@
   font-size: 18px;
   line-height: 23px;
   font-weight: 500;
+  color: #1f545c;
 }
 @media only screen and (max-width: 767px) {
   .podcast-player .panels-tabs-menu ul li .panels-tab-button {
@@ -1655,6 +1913,7 @@
   padding: 0 20px;
   height: 100% !important;
   max-height: 250px;
+  width: 100%;
 }
 .podcast-player .panels.single-panel {
   overflow-y: auto;
@@ -1681,7 +1940,7 @@
   line-height: 22px;
   font-weight: 600;
   margin: 0 0 15px;
-  color: var(--black);
+  color: #1f545c;
 }
 .podcast-player .panels .single-panel .episode-subtitle {
   font-weight: 500;
@@ -2536,7 +2795,7 @@
   }
 }
 .podcast-player .more-menu button:hover {
-  color: var(--main-player-light-color);
+  text-decoration: underline;
 }
 .podcast-player .more-menu button::before {
   content: '';
@@ -2843,7 +3102,7 @@
   line-height: 22px;
   font-weight: 600;
   margin: 0 0 15px;
-  color: var(--black);
+  color: #1f545c;
 }
 .podcast-player .single-panel .episode-subtitle {
   font-weight: 500;
@@ -2919,7 +3178,7 @@
   right: 0;
   bottom: -2px;
   height: 3px;
-  background-color: var(--black);
+  background-color: #1f545c;
 }
 
 .playlist-open .playlist-open-el {
